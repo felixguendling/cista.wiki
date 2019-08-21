@@ -1,4 +1,7 @@
-Benchmark results from [@martinus' benchmark suite](https://github.com/martinus/map_benchmark) comparing `cista::raw::hash_map` with `absl::flat_hash_map` using Abseil's hashing function:
+Benchmark results from [@martinus' benchmark suite](https://github.com/martinus/map_benchmark) comparing `cista::raw::hash_map` with `absl::flat_hash_map`, both with Abseil's hashing function.
+
+Hardware: Late 2013 Mac Book Pro  
+Compiler: Clang 8.0.1 (Release build)
 
 | Test Case | `cista::raw::hash_map` Timing | `cista::raw::hash_map` Memory | `absl::flat_hash_map` Timing| `absl::flat_hash_map` Memory
 | :--- | ---: | ---: | ---: | ---: |
