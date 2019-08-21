@@ -3,7 +3,7 @@ Benchmark results from [@martinus' benchmark suite](https://github.com/martinus/
 Hardware: Late 2013 Mac Book Pro  
 Compiler: Clang 8.0.1 (Release build)
 
-| Test Case | `cista::raw::hash_map` Timing | `cista::raw::hash_map` Memory | `absl::flat_hash_map` Timing| `absl::flat_hash_map` Memory
+| Test Case | Cista Timing | Cista Memory | Absl Timing| Absl Memory
 | :--- | ---: | ---: | ---: | ---: |
 | CtorDtorEmptyMap | 1.12e-07 | 0.0078125 | 0.234575 | 0.015625 |
 | CtorDtorSingleEntryMap | 5.56329 | 0.0898438 | 11.0391 | 0.128906 |
