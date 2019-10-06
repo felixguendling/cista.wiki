@@ -44,3 +44,15 @@ It is important to notice, that all string types yield the same hash if they con
   - char arrays: `char[N]`
 
 This behaviour is very handy when it comes to lookups in [`cista::hash_map` and `cista::hash_set`](https://github.com/felixguendling/cista/wiki/hash_map-and-hash_set).
+
+
+### Hash Equivalent Types
+
+As mentioned in the point above (Strings), all string types yield the same hash if the contents match. This is integrated into `cista::hashing<T>`: the `create<T1>()` function allows to create a `hashing<T1>` struct iff `cista::is_hash_equivalent<T, T1>` evaluates to `true`. This attribute is true for all string types mentioned above. To enable the same behaviour for custom types, the following struct can be used:
+
+```cpp
+template <typename A, typename B>
+struct is_hash_equivalent_helper : std::true_type {};
+```
+
+Hash equivalence is very handy when it comes to lookups in [`cista::hash_map` and `cista::hash_set`](https://github.com/felixguendling/cista/wiki/hash_map-and-hash_set) because it prevents creation of intermediate values.
