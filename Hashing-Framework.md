@@ -2,7 +2,7 @@
 
 Writing hashing functions for keys in hash-based containers is a tedious task. However, often hashing a struct involves hashing all its members and combining those hashes. Hashing iterable containers like `std::vector<T>` or `std::set<T>` involves hashing all entries and hash combining the computed hashes.
 
-Cista contains a framework that automatically hashes any composition of scalars, iterable structs (like `vector`, `set`, etc.), and standard layout, non-polymorphic aggregate types. Char arrays are hashed as string. Additionally, it allows to implement a `hash() const -> size_t` member function or an overloaded `std::hash<T>`. Hashing is done recursively.
+Cista contains a framework that automatically hashes any composition of scalars, iterable structs (like `vector`, `set`, etc.), and standard layout, non-polymorphic aggregate types (Code is [here](https://github.com/felixguendling/cista/blob/master/include/cista/hashing.h)). Char arrays are hashed as string. Additionally, it allows to implement a `hash() const -> size_t` member function or an overloaded `std::hash<T>`. Hashing is done recursively.
 
 This hashing function is the default hash of [`cista::hash_map` and `cista::hash_set`](https://github.com/felixguendling/cista/wiki/hash_map-and-hash_set).
 
