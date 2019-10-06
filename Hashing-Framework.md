@@ -31,3 +31,16 @@ CHECK(cista::hashing<message>{}(k) ==
                               // hash message::code_ first
                               cista::hash_combine(cista::BASE_HASH, 3))));
 ```
+
+
+### Strings
+
+It is important to notice, that all string types yield the same hash if they contain the same sequence of characters. This includes:
+
+  - Cista string `cista::raw::string` and `cista::offset::string`
+  - Cista string view `cista::raw::string_view` and `cista::offset::string_view`
+  - standard string `std::string`
+  - standard string view `std::string_view`
+  - char arrays: `char[N]`
+
+This behaviour is very handy when it comes to lookups in [`cista::hash_map` and `cista::hash_set`](https://github.com/felixguendling/cista/wiki/hash_map-and-hash_set).
