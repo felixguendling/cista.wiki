@@ -33,7 +33,7 @@ CHECK(cista::hashing<message>{}(k) ==
                               cista::hash_combine(cista::BASE_HASH, 3))));
 
 
-// Hash a iterable containers of structs.
+// Hash an iterable containers of structs.
 std::vector<message> v{{1, std::string{"4321"}, std::string{"1234"}},
                        {2, std::string{"5678"}, std::string{"8765"}}};
 CHECK(cista::hashing<std::vector<message>>{}(v) ==
