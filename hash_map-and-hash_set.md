@@ -25,6 +25,10 @@ However, to keep it simple, Cista's data structure does not have support for the
 Feel free to add support for any of those features (GitHub pull request).
 
 
+### Continuous Verification
+
+The correctness of the implementation was tested by integrating the hash map into real world applications and by using fuzzing through [Clang's LibFuzzer](https://llvm.org/docs/LibFuzzer.html). The [code](https://github.com/felixguendling/cista/blob/master/fuzz/hash_map_verification.cc) performs random insertions and deletions and checks that the hash map contents match those of a `std::unordered_map`.
+
 ### Integration with Cista's Hashing and Equality Frameworks
 
 tbd
