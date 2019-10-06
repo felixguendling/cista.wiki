@@ -22,7 +22,6 @@ struct message {
 Depending on the application, a hashing function would probably often just hash all members. This is what `cista::hashing<T>` does. And it does it recursively - e.g if the `message` struct is contained in a `std::vector<message>`:
 
 ```cpp
-// Hash a single struct.
 message k{3, std::string{"4321"}, std::string{"1234"}};
 CHECK(cista::hashing<message>{}(k) ==
       // hash message::type_ third
@@ -31,19 +30,4 @@ CHECK(cista::hashing<message>{}(k) ==
                   cista::hash(std::string{"4321"},
                               // hash message::code_ first
                               cista::hash_combine(cista::BASE_HASH, 3))));
-
-
-// Hash an iterable containers of structs.
-std::vector<message> v{{1, std::string{"4321"}, std::string{"1234"}},
-                       {2, std::string{"5678"}, std::string{"8765"}}};
-CHECK(cista::hashing<std::vector<message>>{}(v) ==
-      cista::hash(
-          std::string{"8765"},
-          cista::hash(std::string{"5678"},
-                      cista::hash_combine(
-                          cista::hash(std::string{"1234"},
-                                      cista::hash(std::string{"4321"},
-                                                  cista::hash_combine(
-                                                      cista::BASE_HASH, 1))),
-                          2))));
 ```
