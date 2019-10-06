@@ -43,8 +43,6 @@ It is important to notice, that all string types yield the same hash if they con
   - standard string view `std::string_view`
   - char arrays: `char[N]`
 
-This behaviour is very handy when it comes to lookups in [`cista::hash_map` and `cista::hash_set`](https://github.com/felixguendling/cista/wiki/hash_map-and-hash_set).
-
 
 ### Hash Equivalent Types
 
