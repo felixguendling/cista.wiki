@@ -43,9 +43,16 @@ The generic type hash function contained in Cista works for all types, the seria
 To support type hashing for `my_type`, implement the following function:
 
 ```cpp
-hash_t type_hash(my_type const& el, hash_t h, std::map<hash_t, unsigned>& done) {
-}
+hash_t type_hash(my_type const& el, hash_t h, std::map<hash_t, unsigned>& done);
 ```
+
+Paramters:
+
+  - `el` an instance of your type
+  - `h` the current hash (seed)
+  - `done` map of discovered hashed types
+    - key: hash of the type name (see `type2str_hash`)
+    - value: the discover order index (hash combine with this unique index if you see the type again instead of trying to hash the whole type again)
 
 The type hash functions already implemented [in Cista](https://github.com/felixguendling/cista/blob/master/include/cista/type_hash/type_hash.h) and the reference of [Cista's hashing functions](https://github.com/felixguendling/cista/blob/master/include/cista/hash.h) below my be helpful.
 
