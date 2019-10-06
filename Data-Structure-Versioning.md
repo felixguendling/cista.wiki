@@ -2,6 +2,8 @@
 
 Cista optionally supports data structure versioning by automatically computing a type hash for the serialized data structure. This enables to check whether the binary buffer loaded from file, network, database, etc. has the expected structure. The type hash serves as a data structure version that automatically changes when the data structure becomes binary incompatible.
 
+Data structure versioning is by no means a replacement for the security checks when reading from untrusted data sources.
+
 Note, that changes that do not affect the binary layout, like swapping the names of two consecutive member variables of the same type, cannot be detected. Hashing a type structure recursively is done at runtime.
 
 The following example illustrates how to use it:
