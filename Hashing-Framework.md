@@ -19,7 +19,7 @@ struct message {
 };
 ```
 
-Depending on the application, a hashing function would probably often just hash all members. This is what `cista::hashing<T>` does. And it does it recursively - e.g if the `message` struct is contained in a `std::vector<message>`:
+Depending on the application, a hashing function would probably often just hash all members. This is what `cista::hashing<T>` does. And it does it recursively - e.g if the `message` struct is contained in a `std::vector<message>`.
 
 ```cpp
 message k{3, std::string{"4321"}, std::string{"1234"}};
