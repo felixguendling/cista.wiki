@@ -50,7 +50,7 @@ Paramters:
 
   - `el` an instance of your type
   - `h` the current hash (seed)
-  - `done` map of discovered hashed types
+  - `done` map of discovered hashed types - do not touch if your type is not cyclic (e.g. graph: edge has nodes, node has edges). Pass this on to subsequent calls to `type_hash<T>`.
     - key: hash of the type name (see `type2str_hash`)
     - value: the discover order index (hash combine with this unique index if you see the type again instead of trying to hash the whole type again)
 
