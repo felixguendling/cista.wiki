@@ -23,20 +23,20 @@ Depending on the application, a hashing function would probably often just hash 
 
 ```cpp
 // Hash a single struct.
-my_type k{3, std::string{"4321"}, std::string{"1234"}};
-CHECK(cista::hashing<my_type>{}(k) ==
-      // hash my_type::type_ third
+message k{3, std::string{"4321"}, std::string{"1234"}};
+CHECK(cista::hashing<message>{}(k) ==
+      // hash message::type_ third
       cista::hash(std::string{"1234"},
-                  // hash my_type::text_ second
+                  // hash message::text_ second
                   cista::hash(std::string{"4321"},
-                              // hash my_type::code_ first
+                              // hash message::code_ first
                               cista::hash_combine(cista::BASE_HASH, 3))));
 
 
 // Hash a iterable containers of structs.
-std::vector<my_type> v{{1, std::string{"4321"}, std::string{"1234"}},
+std::vector<message> v{{1, std::string{"4321"}, std::string{"1234"}},
                        {2, std::string{"5678"}, std::string{"8765"}}};
-CHECK(cista::hashing<std::vector<my_type>>{}(v) ==
+CHECK(cista::hashing<std::vector<message>>{}(v) ==
       cista::hash(
           std::string{"8765"},
           cista::hash(std::string{"5678"},
