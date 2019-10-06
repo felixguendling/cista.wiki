@@ -2,6 +2,8 @@
 
 Cista optionally supports data structure versioning by automatically computing a type hash for the serialized data structure. This enables to check whether the binary buffer loaded from file, network, database, etc. has the expected structure. The type hash serves as a data structure version that automatically changes when the data structure becomes binary incompatible.
 
+Note, that changes that do not affect the binary layout, like swapping the names of two consecutive member variables of the same type, cannot be detected. Hashing a type structure recursively is done at runtime.
+
 The following example illustrates how to use it:
 
 ```cpp
@@ -28,7 +30,7 @@ It is important to use the same mode for deserialization that was used for seria
 
 ### How it Works
 
-The type hash is computed by recursively iterating the structure of the serialized data structure (e.g. using `cista::for_each_field` for structs, hashing `T` for `vector<T>`, etc.). Unfortunately, this can currently only be done at runtime - so it is not possible to compute the type hash explicitely at compile time. The data structures can have circles (e.g. a graph: nodes have edges, edges have nodes) which would result in infinite recursion. Therefore, the computation keeps a map `std::map<hash_t, unsigned>&` which stores the types already hashed. The key (`hash_t`) is the hash of the type name and the value is the unique order index this type was discovered at.
+The type hash is computed by recursively iterating the structure of the serialized data structure (e.g. using `cista::for_each_field` for structs, hashing `T` for `vector<T>`, etc.) and hash combining all involved [type names](https://github.com/felixguendling/cista/blob/master/include/cista/type_hash/type_hash.h) (and some extra strings for unambiguity). The data structures can have circles (e.g. a graph: nodes have edges, edges have nodes) which would result in infinite recursion. Therefore, the computation keeps a map `std::map<hash_t, unsigned>&` which stores the types already hashed. The key (`hash_t`) is the hash of the type name and the value is the unique order index this type was discovered at.
 
 ### Binary Compatibility of `offset::ptr<T>` and `raw::ptr<T>`
 
