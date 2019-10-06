@@ -30,7 +30,7 @@ It is important to use the same mode for deserialization that was used for seria
 
 The type hash is computed by recursively iterating the structure of the serialized data structure (e.g. using `cista::for_each_field` for structs, hashing `T` for `vector<T>`, etc.). Unfortunately, this can currently only be done at runtime - so it is not possible to compute the type hash explicitely at compile time. The data structures can have circles (e.g. a graph: nodes have edges, edges have nodes) which would result in infinite recursion. Therefore, the computation keeps a map `std::map<hash_t, unsigned>&` which stores the types already hashed. The key (`hash_t`) is the hash of the type name and the value is the unique order index this type was discovered at.
 
-### Binary Compatibility of `cista::offset::ptr<T>` and `cista::raw::ptr<T>`
+### Binary Compatibility of `offset::ptr<T>` and `raw::ptr<T>`
 
 Since Cista version 0.5, raw pointers store a relative offset in the serialized format. This makes them binary compatible to offset pointers. This is reflected by the type hash: a data structure has the same type hash regardless of which pointer type (`cista::offset::ptr<T>` or `cista::raw::ptr<T>`) is used. Thus, switching from `namespace data = cista::raw` to `namespace data = cista::offset` or the other way around does not require to re-generate the serialized binary.
 
