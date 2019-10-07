@@ -20,10 +20,14 @@ The `cista::mode` enum provides the following values:
 
   - `NONE` - default mode (default values are listed below)
   - `UNCHECKED` - do no bounds checks for types (only affects deserialization)
-  - `WITH_VERSION` - write the [data structure version](https://github.com/felixguendling/cista/wiki/Data-Structure-Versioning) (8 byte), default value: off
+  - `WITH_VERSION` - store the [data structure version](https://github.com/felixguendling/cista/wiki/Data-Structure-Versioning) (8 byte), default value: off
   - `WITH_INTEGRITY` - store a hash sum of the serialized data (8 byte), default value: off
   - `SERIALIZE_BIG_ENDIAN` - use big endian format when serializing (default: little endian)
   - `DEEP_CHECK` - apply deep checking for security (only affects deserialization)
+
+The stored data structure version (`cista::mode::WITH_VERSION`) and hash sum (`cista::mode::WITH_INTEGRITY`) are checked at deserialization (if available).
+
+Note that you cannot store the integrity checksum and/or data structure version and omit the flag at deserialization because they affect where the actual data starts.
 
 These values work as a bit mask.
 
