@@ -12,12 +12,34 @@ Currently, they do not provide exactly the same interface as their `std::` equiv
 
 ### Serialization and Deserialization Functions
 
+#### Mode
+
+Serialization and deserialiazation have to use the same mode. This can be ensured by storing the mode in a `constexpr` variable. This variable can then be passed to `cista::serialize()` and `cista::deserialize()`.
+
+The `cista::mode` enum provides the following values:
+
+  - `NONE` - default mode (default values are listed below)
+  - `UNCHECKED` - do no bounds checks for types (only affects deserialization)
+  - `WITH_VERSION` - write the data structure version obtained through type hashing (8 byte), default value: off
+  - `WITH_INTEGRITY` - compute a hash sum over all data in the buffer and write it to the buffer (8 byte), default value: off
+  - `SERIALIZE_BIG_ENDIAN` - use big endian format when serializing (default: little endian)
+  - `DEEP_CHECK` - apply deep checking for security (only affects deserialization)
+
+These values work as a bit mask.
+
+Example:
+```cpp
+constexpr auto const MODE = cista::mode::WITH_VERSION |
+                            cista::mode::WITH_INTEGRITY |
+                            cista::mode::DEEP_CHECK;
+```
+
 #### Serialization
 
 The following methods can be used to serialize either to a `std::vector<uint8_t>` (default) or to an arbitrary serialization target.
 
-  - **`std::vector<uint8_t> cista::serialize<T>(T const&)`** serializes an object of type `T`and returns a buffer containing the serialized object.
-  - **`void cista::serialize<Target, T>(Target&, T const&)`** serializes an object of type `T` to the specified target. Targets are either `cista::buf<Buf>` (where `Buf` can either be a simple `std::vector<uint8_t>` or a `cista::mmap`) or `cista::file`. Custom target structs should provide `write` functions as described [here](#serialization).
+  - **`std::vector<uint8_t> cista::serialize<mode Mode = mode::NONE, T>(T const&)`** serializes an object of type `T` and returns a buffer containing the serialized object.
+  - **`void cista::serialize<mode const Mode = mode::NONE, Target, T>(Target&, T const&)`** serializes an object of type `T` to the specified target. Targets are either `cista::buf<Buf>` (where `Buf` can either be a simple `std::vector<uint8_t>` or a `cista::mmap`) or `cista::file`. Custom target structs should provide `write` functions as described [here](#serialization).
 
 #### Deserialization
 
