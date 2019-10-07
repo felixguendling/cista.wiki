@@ -11,4 +11,6 @@ The `cista::equal_to<T>` class works like `std::equal_to<T>` with the difference
 
 Different variants are checked in the following order:
 
-  - First, ...
+  - First, if both, `T` and `T1` are iterable, equality of all entries are checked using `std::equal`.
+  - If both are standard layout, non-polymorphic aggregate types, `cista::to_tuple` will be applied and the entries of the resulting tuples are compared.
+  - Otherwise, the `T::operator==(T1)` comparison is used.
