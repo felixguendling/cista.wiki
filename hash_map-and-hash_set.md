@@ -29,6 +29,10 @@ Feel free to add support for any of those features (GitHub pull request).
 
 The correctness of the implementation was tested by integrating the hash map into real world applications and by using fuzzing through [Clang's LibFuzzer](https://llvm.org/docs/LibFuzzer.html). The [code](https://github.com/felixguendling/cista/blob/master/fuzz/hash_map_verification.cc) performs random insertions and deletions and checks that the hash map contents match those of a `std::unordered_map`.
 
-### Integration with Cista's Hashing and Equality Frameworks
+### Integration with Cista's [Hashing](https://github.com/felixguendling/cista/wiki/Hashing-Framework) and [Equality](https://github.com/felixguendling/cista/wiki/Equality-Framework) Frameworks
 
-tbd
+Consider a `std::map<std::string, int>` where we want to `find()` a character sequence we have as a `std::string_view`. In this case, a `std::string` will be constructed from the `std::string_view`.
+
+However, this is not necessary at all: for `find()`, only hashing and equality checks are required. Since all string-like types are equality comparable and [yield the same hash](https://gcc.godbolt.org/z/ciOJ9w), it is possible to `find()` a `AnyStringLikeType` in a `cista::hash_map<AnyStringLikeType, X>`. This works through the `is_hash_equivalent` indicator of `cista::hashing` and variable type interface of `cista::equal_to<T>::operator(T1)`.
+
+This way, it is possible to save a copy on each `find` call.
