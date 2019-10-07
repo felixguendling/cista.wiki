@@ -21,7 +21,7 @@ The `cista::mode` enum provides the following values:
   - `NONE` - default mode (default values are listed below)
   - `UNCHECKED` - do no bounds checks for types (only affects deserialization)
   - `WITH_VERSION` - write the data structure version obtained through type hashing (8 byte), default value: off
-  - `WITH_INTEGRITY` - compute a hash sum over all data in the buffer and write it to the buffer (8 byte), default value: off
+  - `WITH_INTEGRITY` - store a hash sum of the serialized data (8 byte), default value: off
   - `SERIALIZE_BIG_ENDIAN` - use big endian format when serializing (default: little endian)
   - `DEEP_CHECK` - apply deep checking for security (only affects deserialization)
 
