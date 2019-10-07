@@ -49,6 +49,6 @@ The following methods can be used to serialize either to a `std::vector<uint8_t>
 
 The following functions exist in `cista::offset` and `cista::raw`:
 
-  - **`T* deserialize<T, cista::mode Mode, Container>(Container&)`** deserializes an object from a `std::vector<uint8_t>` or similar data structure. This function throws a `std::runtimer_error` if the data is not well-formed.
-  - **`T* deserialize<T, cista::mode Mode>(uint8_t* from, uint8_t* to)`** deserializes an object from a pointer range. This function throws a `std::runtimer_error` if the data is not well-formed.
+  - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE, Container>(Container&)`** deserializes an object from a `std::vector<uint8_t>` or similar data structure. This function throws a `std::runtimer_error` if the data is not well-formed.
+  - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE>(uint8_t* from, uint8_t* to)`** deserializes an object from a pointer range. This function throws a `std::runtimer_error` if the data is not well-formed.
   - **`reinterpret_cast<T>(ptr)`**: If you are using offset mode and the machine endian format is the same as the serialized one, you may as well just call call `reinterpret_cast<T>(ptr)`.
