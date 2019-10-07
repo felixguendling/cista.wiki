@@ -1,6 +1,6 @@
 ### Introduction
 
-Writing comparison operators can be tedious. Using `std::tie(member, ...) == std::tie(member, ...)` may help but is still a lot of boilerplate code that should be generated automatically (i.e. through C++ templates). Cista offers such code generation in the [equal_to.h header file](https://github.com/felixguendling/cista/blob/master/include/cista/equal_to.h).
+Writing comparison operators can be tedious. Using the `std::tie(member, ...) == std::tie(member, ...)` idiom/pattern may help but is still a lot of boilerplate code that should be generated automatically (i.e. through C++ templates). Cista offers such code generation in the [equal_to.h header file](https://github.com/felixguendling/cista/blob/master/include/cista/equal_to.h).
 
 
 ### Interface Difference to `std::equal_to`
