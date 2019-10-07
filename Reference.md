@@ -5,7 +5,7 @@ The following data structures exist in the namespaces `cista::offset` and `cista
   - **`vector<T>`**: serializable version of `std::vector<T>`
   - **`string`**: serializable version of `std::string`
   - **`unique_ptr<T>`**: serializable version of `std::unique_ptr<T>`
-  - **`hash_map<Key, Value>`**: serializable version of `std::unordered_map` (using Google's Swiss Table)
+  - **`hash_map<K, V>`**: serializable version of `std::unordered_map` (using Google's Swiss Table)
   - **`ptr<T>`**: serializable pointer: `cista::raw::ptr<T>` is just a `T*`, `cista::offset::ptr<T>` is a specialized data structure that behaves mostly like a `T*` (overloaded `->`, `*`, etc. operators).
 
 Currently, they do not provide exactly the same interface as their `std::` equivalents.
