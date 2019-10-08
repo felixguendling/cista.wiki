@@ -10,12 +10,12 @@ This function will be called with
   - The serialization context (described below).
     It provides functions to write to the buffer
     and to translate pointers to offsets.
-  - A pointer to the original value (i.e. not the serialized!)
+  - A pointer to the original  (i.e. not the serialized!) value
     of your struct.
   - The offset value where the value of <code>YourType</code> has been
     copied to. You can use this information to adjust certain
     members of <code>YourType</code>. For example:
-    <code>ctx.write(pos + offsetof(cista::string, h_.ptr_), start)</code>.
+    <code>ctx.write(pos + offsetof(cista::string, h_.ptr_), cista::convert_endian<Ctx::MODE>(start))</code>.
     This overrides the pointer contained in <code>cista::string</code>
     with the offset, the bytes have been copied to by calling
     <code>start = c.write(orig->data(), orig->size(), 1)</code>.
@@ -32,11 +32,6 @@ serialization targets (e.g. file and buffer).
 
 ```cpp
 struct serialization_context {
-  struct pending_offset {
-    void* origin_ptr_;  // pointer to the original
-    offset_t pos_;      // offset where it is serialized
-  };
-
   /**
    * Writes the values at [ptr, ptr + size[ to
    * the end of the serialization target buffer.
@@ -65,30 +60,73 @@ struct serialization_context {
    */
   template <typename T>;
   void write(offset_t const pos, T const& val);
-
-  /**
-   * Lookup table from original pointer
-   * to the offset the data was written to.
-   */
-  std::map<void*, offset_t>; offsets_;
-
-  /**
-   * Pending pointers that could not yet get
-   * resolved (i.e. the value they point to has not
-   * yet been written yet but will be later).
-   */
-  std::vector<pending_offset>; pending_;
 };
 ```
 
 ## Deserialization
 
-To enable a custom deserialization, you need to create a specialized
-function for your type with the following signature:
+For custom deserialization, there are two options:
+
+### Split Deserialization Functions
+
+Not all three functions need to be implemented. There are generic default overloads for every function.
+
+Deserialization is split into three phases for every data structure. This is necessary because in the `cista::mode::DEEP_CHECK` mode (which is required when reading untrusted data), a two phase approach is used:
+
+  - The first phase goes decends recursivley through the (tree-like) *owning* memory hiearchy.
+  - The second phase skips the endian and pointer conversions but therefore goes through the (graph-like) data structure following owning *and non-owning* pointers. This resembels a breadth-first-search (BFS) on the stored data. Only the `recurse` and `check_state` functions are applied in the second phase.
 
 ```cpp
-void deserialize(cista::deserialization_context const&, YourType*);
-void unchecked_deserialize(cista::deserialization_context const&, YourType*);
+/**
+ * STEP 1: Restore Scalars & Pointers.
+ *
+ * Convert endian for each scalar field of YourType
+ * Use c.convert_endian(...) to do so.
+ *
+ * Convert raw pointers from the stored offset values
+ * to absolute pointers.
+ * This is only necessary in cista::raw mode.
+ */
+template <typename Ctx, typename T>
+void convert_endian_and_ptr(Ctx const& c, YourType* el);
+```
+
+```cpp
+/**
+ * STEP 2: Status Check.
+ *
+ * Called after scalars and pointers have been
+ * restored. All members should be valid.
+ *
+ * Check if the data structure has a valid state.
+ * E.g. for pointers:
+ * they should either point to null
+ * or to a valid address within the buffer
+ * c.check_ptr() does this check.
+ */
+template <typename Ctx, typename T>
+void check_state(Ctx const& c, YourType* el);
+```
+
+```cpp
+/**
+ * STEP 3: Recursive Call.
+ *
+ * For containers like unique_ptr, vector, etc.
+ * Tell the "main" method where to precede
+ * with deserialization
+ */
+template <typename Ctx, typename T, typename Fn>
+void recurse(Ctx& c, YourType* el, Fn&& fn);
+```
+
+### Single Deserialize Function
+
+If you do not need the `cista::mode::DEEP_CHECK` option, it is sufficient to implement the 
+
+```cpp
+template <typename Ctx, typename T>
+inline void deserialize(Ctx const& c, std::vector<T>* el);
 ```
 
 With this function you should:
