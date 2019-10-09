@@ -15,7 +15,7 @@ This function will be called with
   - The offset value where the value of <code>YourType</code> has been
     copied to. You can use this information to adjust certain
     members of <code>YourType</code>. For example:
-    <code>ctx.write(pos + offsetof(cista::string, h_.ptr_), cista::convert_endian<Ctx::MODE>(start))</code>.
+```ctx.write(pos + offsetof(cista::string, h_.ptr_), cista::convert_endian<Ctx::MODE>(start))```.
     This overrides the pointer contained in <code>cista::string</code>
     with the offset, the bytes have been copied to by calling
     <code>start = c.write(orig->data(), orig->size(), 1)</code>.
