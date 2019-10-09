@@ -180,6 +180,6 @@ struct deserialization_context {
    *
    * \param el  scalar value to convert.
    */
-  void convert_endian(T& el);
+  void convert_endian(T& el) const;
 };
 ```
