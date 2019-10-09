@@ -129,8 +129,8 @@ template <typename Ctx, typename T>
 inline void deserialize(Ctx const& c, std::vector<T>* el);
 ```
 
-Both functions (`deserialize()` and `check()`)
-are provided by the `deserialization_context`:
+The following functions are provided by the `Ctx` type:
+
 ```cpp
 struct deserialization_context {
   /**
