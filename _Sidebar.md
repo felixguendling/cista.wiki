@@ -1,5 +1,5 @@
 * [Serialization Reference](https://github.com/felixguendling/cista/wiki/Serialization-Reference)
-* [Custom (De )Serialization Functions](https://github.com/felixguendling/cista/wiki/Serialization-Reference)
+* [Custom (De-)Serialization Functions](https://github.com/felixguendling/cista/wiki/Serialization-Reference)
 * [Data Structure Versioning](https://github.com/felixguendling/cista/wiki/Data-Structure-Versioning)
 * Hash Containers
   * [Hashing Framework](https://github.com/felixguendling/cista/wiki/Hashing-Framework)
