@@ -1,4 +1,4 @@
-#Contents
+# Contents
 
 * [Serialization Reference](https://github.com/felixguendling/cista/wiki/Serialization-Reference)
 * [Custom (De-)Serialization Functions](https://github.com/felixguendling/cista/wiki/Custom-(De-)Serialization-Functions)
