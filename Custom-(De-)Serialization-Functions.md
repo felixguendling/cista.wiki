@@ -74,7 +74,7 @@ Not all three functions need to be implemented. There are generic default overlo
 Deserialization is split into three phases for every data structure. This is necessary because in the `cista::mode::DEEP_CHECK` mode (which is required when reading untrusted data), a two phase approach is used:
 
   - The first phase goes decends recursivley through the (tree-like) *owning* memory hiearchy.
-  - The second phase skips the endian and pointer conversions but therefore goes through the (graph-like) data structure following owning *and non-owning* pointers. This resembels a breadth-first-search (BFS) on the stored data. Only the `recurse` and `check_state` functions are applied in the second phase.
+  - The second phase skips the endian and pointer conversions but therefore goes through the (graph-like) data structure following owning *and non-owning* pointers. This resembels a breadth-first-search (BFS) on the stored data. In the second phase only the `recurse` and `check_state` functions are applied.
 
 ```cpp
 /**
@@ -122,36 +122,27 @@ void recurse(Ctx& c, YourType* el, Fn&& fn);
 
 ### Single Deserialize Function
 
-If you do not need the `cista::mode::DEEP_CHECK` option, it is sufficient to implement the 
+If you do not need the `cista::mode::DEEP_CHECK` option, it is sufficient to implement a single deserialize function that does the combination of all three functions described above. Use `is_mode_enabled(Ctx::MODE, mode::UNCHECKED)` to optionally disable all bounds checks.
 
 ```cpp
 template <typename Ctx, typename T>
 inline void deserialize(Ctx const& c, std::vector<T>* el);
 ```
 
-With this function you should:
-  - for the non-"unchecked" version: check that
-    everything fits into the buffer and that
-    pointers point to memory addresses
-    that are located inside the buffer
-    using `deserialization_context::check()`
-  - convert offsets back to pointers using the
-    `deserialization_context::deserialize()`
-    member function.
-
 Both functions (`deserialize()` and `check()`)
 are provided by the `deserialization_context`:
 ```cpp
 struct deserialization_context {
   /**
-   * Converts a stored offset back to the original pointer
-   * by adding the base address.
+   * Computes and stores the absolute address value
+   * of a stored raw pointer.
+   * A raw pointer stores a offset relative to itself
+   * that will be converted to a absolute address.
    *
-   * \param ptr  offset (given as a pointer)
-   * \return offset converted to pointer
+   * \param ptr  the raw pointer
    */
-  template <typename T, typename Ptr>;
-  T deserialize(Ptr* ptr) const;
+  template <typename Ptr>;
+  void deserialize_ptr(Ptr** ptr) const;
 
   /**
    * Checks whether the pointer points to
@@ -163,6 +154,10 @@ struct deserialization_context {
    * \throws if there are bytes outside the buffer
    */
   template <typename T>;
-  void check(T* el, size_t size) const;
+  void check_ptr(offset_ptr<T> const& el,
+                 size_t size = sizeof(T)) const;
+
+  template <typename T>;
+  void check_ptr(T* el, size_t size = sizeof(T)) const;
 };
 ```
