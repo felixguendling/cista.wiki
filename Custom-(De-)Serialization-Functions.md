@@ -171,7 +171,7 @@ struct deserialization_context {
    * \param condition  the condition to check
    * \param msg        the exception message
    */
-  require(bool condition, char const* msg);
+  require(bool condition, char const* msg) const;
 
   /**
    * Does endian conversion if necessary
