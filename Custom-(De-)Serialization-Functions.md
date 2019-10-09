@@ -63,6 +63,8 @@ struct serialization_context {
 };
 ```
 
+*For all members that require custom serialization (including raw or pointers), call the `serialize()` function recursively.*
+
 ## Deserialization
 
 For custom deserialization, there are two options:
@@ -183,3 +185,5 @@ struct deserialization_context {
   void convert_endian(T& el) const;
 };
 ```
+
+*For all members that require custom deserialization (including raw or pointers), call the `deserialize()` function recursively.*
