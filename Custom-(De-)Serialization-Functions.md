@@ -155,5 +155,31 @@ struct deserialization_context {
    */
   template <typename T> void check_ptr(offset_ptr<T> el, size_t size = sizeof(T)) const;
   template <typename T> void check_ptr(T* el, size_t size = sizeof(T)) const;
+
+  /**
+   * Checks whether a bool has a valid value (0 or 1).
+   * Accessing invalid values is undefined behaviour.
+   *
+   * \param b  the boolean value to check
+   */
+  static void check_bool(bool const& b);
+
+  /**
+   * Throws a std::runtime_error{msg}
+   * if `condition` is false.
+   *
+   * \param condition  the condition to check
+   * \param msg        the exception message
+   */
+  require(bool condition, char const* msg);
+
+  /**
+   * Does endian conversion if necessary
+   * depending on the mode.
+   * Apply this to all serialized scalar values.
+   *
+   * \param el  scalar value to convert.
+   */
+  void convert_endian(T& el);
 };
 ```
