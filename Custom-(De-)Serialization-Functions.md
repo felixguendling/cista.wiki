@@ -153,7 +153,7 @@ struct deserialization_context {
    * \param size  the size to check for
    * \throws if there are bytes outside the buffer
    */
-  template <typename T> void check_ptr(offset_ptr<T> const& el, size_t size = sizeof(T)) const;
+  template <typename T> void check_ptr(offset_ptr<T> el, size_t size = sizeof(T)) const;
   template <typename T> void check_ptr(T* el, size_t size = sizeof(T)) const;
 };
 ```
