@@ -47,7 +47,7 @@ Cista++ supports two serialization formats:
 
 *Offset Based Data Structures*
 
-  - `+` can be read without any deserialization step  
+  - `+` can be read without any deserialization step (i.e. `reinterpret_cast<T>` is sufficient).  
   - `+` suitable for shared memory applications  
   - `-` slower at runtime (pointers need to be resolved using one more add)
 
