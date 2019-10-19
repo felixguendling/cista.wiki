@@ -1,3 +1,5 @@
+# Table of Contents
+
 * [Installation and Usage](https://github.com/felixguendling/cista/wiki/Installation-and-Usage)
 * [Serialization Reference](https://github.com/felixguendling/cista/wiki/Serialization-Reference)
 * [Custom (De-)Serialization Functions](https://github.com/felixguendling/cista/wiki/Custom-(De-)Serialization-Functions)
