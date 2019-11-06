@@ -61,6 +61,7 @@ The `cista::mode` enum provides the following values:
   - `WITH_INTEGRITY` - store a hash sum of the serialized data (8 byte), default value: off
   - `SERIALIZE_BIG_ENDIAN` - use big endian format when serializing (default: little endian)
   - `DEEP_CHECK` - apply deep checking for security (only affects deserialization)
+  - `CAST` - casts the buffer pointer (with compile time checks that the buffer stays unmodified: no endian conversion and only offset pointer data structures)
 
 The stored data structure version (`cista::mode::WITH_VERSION`) and hash sum (`cista::mode::WITH_INTEGRITY`) are checked at deserialization (if available).
 
