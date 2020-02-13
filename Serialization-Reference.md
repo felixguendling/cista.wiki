@@ -88,5 +88,12 @@ The following methods can be used to serialize either to a `std::vector<uint8_t>
 The following functions exist in `cista::offset` and `cista::raw`:
 
   - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE, Container>(Container&)`** deserializes an object from a `std::vector<uint8_t>` or similar data structure. This function throws a `std::runtimer_error` if the data is not well-formed.
-  - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE>(uint8_t* from, uint8_t* to)`** deserializes an object from a pointer range. This function throws a `std::runtimer_error` if the data is not well-formed.
-  - **`reinterpret_cast<T>(ptr)`**: If you are using offset mode and the machine endian format is the same as the serialized one, you may as well just call call `reinterpret_cast<T>(ptr)`.
+  - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE>(CharT* from, CharT* to = nullptr)`** deserializes an object from a pointer range. This function throws a `std::runtimer_error` if the data is not well-formed.
+  - **`reinterpret_cast<T>(ptr)`**: Same as `deserialize<T, cista::mode::CAST>`. If you are using offset mode and the machine endian format is the same as the serialized one, you may as well just call call `reinterpret_cast<T>(ptr)`.
+
+Const variants:
+
+  - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE, Container>(Container const&)`** same as non-const variant above.
+  - **`T* deserialize<T, cista::mode Mode = cista::mode::NONE>(CharT const* from, CharT const* to = nullptr)`** same as non-const variant above.
+
+Note that there are requirements if the input is `const`: deserialization of raw pointers (e.g. in most cista::raw data structures except cista::array) as well as endian conversion are not supported as they require modification of the buffer. If you use offset mode and the deserialization does not require endian conversion, `const` inputs can be deserialized: they don't need to be modified.
