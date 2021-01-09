@@ -35,7 +35,7 @@ This way, you can include only the headers you need which could improve compilat
 
   - Declare the data structures you want to serialize as regular C++ structs
     (using scalar types, `cista::raw/offset::string`, `cista::raw/offset::unique_ptr<T&>`,
-    and `cista::raw/offset::vector<T&>` - more types such as `map`/`set`/etc. may follow). To be precise, they need to be [standard layout](https://en.cppreference.com/w/cpp/types/is_standard_layout), [non-polymorphic](https://en.cppreference.com/w/cpp/types/is_polymorphic) [aggregate types](https://en.cppreference.com/w/cpp/types/is_aggregate).
+    and `cista::raw/offset::vector<T&>`, etc.). To be precise, they need to be [standard layout](https://en.cppreference.com/w/cpp/types/is_standard_layout), [non-polymorphic](https://en.cppreference.com/w/cpp/types/is_polymorphic) [aggregate types](https://en.cppreference.com/w/cpp/types/is_aggregate).
   - Do *NOT* declare any constructors (reflection will not work otherwise).
   - Always use data types with known sizes such as `int32_t`, `uint8_t` for compatibility across platforms (with the same architecture).
   - To use pointers: store the object you want to reference as `cista::raw/offset::unique_ptr<T&>` and use a raw pointer `T*` to reference it.
