@@ -63,6 +63,39 @@ struct serialization_context {
 };
 ```
 
+**Important**: As soon, as you decide to implement your own custom serialization function, you are on your own and need to make sure, serialization functions are called for all members of your type.
+
+Example:
+
+```cpp
+namespace data = cista::offset;
+
+struct my_type {
+  my_type(int);  // makes my_type non-aggregate,
+                 // disabling cista's auto mode
+  data::vector<my_type*> paths_;  // member with pointers
+                                  // that need to be serialized
+};
+
+template <typename Ctx>
+inline void serialize(Ctx& context, my_type const* el, const cista::offset_t offset) {
+  using cista::serialize;
+  serialize(context, &el->paths_, offset + offsetof(my_type, paths_));
+  // call serialize on all members!
+  // always keep this up-to-date as you add member variables!
+}
+
+template <typename Ctx>
+inline void deserialize(Ctx const& context, my_type* el) {
+  using cista::deserialize;
+  deserialize(context, &el->paths_);
+  // call deserialize on all members!
+  // always keep this up-to-date as you add member variables!
+}
+```
+
+If you don't, you'll see issues as described in https://github.com/felixguendling/cista/issues/139
+
 *For all members that require custom serialization (including raw or pointers), call the `serialize()` function recursively.*
 
 ## Deserialization
