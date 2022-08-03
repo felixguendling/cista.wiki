@@ -71,10 +71,13 @@ Example:
 namespace data = cista::offset;
 
 struct my_type {
-  my_type(int);  // makes my_type non-aggregate,
-                 // disabling cista's auto mode
-  data::vector<my_type*> paths_;  // member with pointers
-                                  // that need to be serialized
+  // Constructor makes my_type non-aggregate,
+  // disabling cista's auto mode.
+  my_type(int);
+
+  // Member with pointers
+  // that need to be serialized.
+  data::vector<data::ptr<my_type>> paths_; 
 };
 
 template <typename Ctx>
