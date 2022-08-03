@@ -77,11 +77,12 @@ struct my_type {
 
   // Member with pointers
   // that need to be serialized.
-  data::vector<data::ptr<my_type>> paths_; 
+  data::vector<data::ptr<my_type>> paths_;
 };
 
 template <typename Ctx>
-inline void serialize(Ctx& context, my_type const* el, const cista::offset_t offset) {
+inline void serialize(Ctx & context, my_type const* el,
+                      const cista::offset_t offset) {
   using cista::serialize;
   serialize(context, &el->paths_, offset + offsetof(my_type, paths_));
   // call serialize on all members!
