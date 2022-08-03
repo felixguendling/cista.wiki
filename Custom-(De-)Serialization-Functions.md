@@ -82,7 +82,7 @@ struct my_type {
 
 template <typename Ctx>
 inline void serialize(Ctx & context, my_type const* el,
-                      const cista::offset_t offset) {
+                      cista::offset_t const offset) {
   using cista::serialize;
   serialize(context, &el->paths_, offset + offsetof(my_type, paths_));
   // call serialize on all members!
