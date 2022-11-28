@@ -4,7 +4,7 @@ There are now two ways to use Cista:
 
 ### Single Header
 
-The [`cista.h` single-header file](https://github.com/felixguendling/cista/releases/download/v0.5/cista.h) can be downloaded in a release version or generated via CMake using the `cista-test-single-header` target.
+The [`cista.h` single-header file](https://github.com/felixguendling/cista/releases/latest/download/cista.h) can be downloaded in a release version or generated via CMake using the `cista-test-single-header` target.
 
 ### CMake Sub-Directory
 
