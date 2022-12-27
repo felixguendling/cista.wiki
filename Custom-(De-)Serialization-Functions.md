@@ -36,7 +36,7 @@ Implementing `cista_members()` is sufficient if
 
 These cases can be implemented more conveniently using `cista_members`.
 
-If you need more complex logic because your struct is contains pointers, makes allocations in the constructor and releases memory in the destructor, etc. you need to write custom serialization and deserialization logic as described in the next sections.
+If you need more complex logic because your struct contains pointers, makes allocations in the constructor and releases memory in the destructor, etc. you need to write custom serialization and deserialization logic as described in the next sections.
 
 
 ## Serialization
