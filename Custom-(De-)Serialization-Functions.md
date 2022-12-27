@@ -1,6 +1,6 @@
 For all standard layout, non-polymorphic aggregate types you do not have to write a custom function. However, when you have 3rd-party structs, structs with constructors or RAII structs that manage memory, etc. you need to either write a `cista_members` function or override the serialize and deserialize functions.
 
-## Tell cista about your member variables: `cista_members`
+## `cista_members`
 
 If your type is not a standard layout, non-polymorphic aggregate (e.g. in cases of inheritance or custom constructors) it is sometimes sufficient to implement a `cista_members` member function:
 
