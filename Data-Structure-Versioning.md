@@ -44,7 +44,7 @@ Since Cista version 0.5, raw pointers store a relative offset in the serialized 
 
 The generic type hash function contained in Cista works for all types, the serialization works for: standard layout, non-polymorphic aggregate types. For all structs with custom constructors, inheritance, etc. a custom type hash needs to be implemented when using `cista::mode::WITH_VERSION`.
 
-To support type hashing for `my_type`, implement the following function:
+To support type hashing for `my_type`, you can either use the `cista_members` approach as described in the [(De-)Serialization Chapter](https://github.com/felixguendling/cista/wiki/Custom-(De-)Serialization-Functions#cista_members) or implement the following function:
 
 ```cpp
 hash_t type_hash(my_type const& el, hash_t h, std::map<hash_t, unsigned>& done);
