@@ -38,6 +38,8 @@ These cases can be implemented more conveniently using `cista_members`.
 
 If you need more complex logic because your struct contains pointers, makes allocations in the constructor and releases memory in the destructor, etc. you need to write custom serialization and deserialization logic as described in the next sections.
 
+If both, a `cista_members` function as well as a specialized `serialize` and/or `deserialize` function exists for your type, the specialized functions will take precedence.
+
 
 ## Serialization
 
