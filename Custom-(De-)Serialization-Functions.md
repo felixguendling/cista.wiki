@@ -1,4 +1,43 @@
-For all standard layout, non-polymorphic aggregate types you do not have to write a custom function. However, when you have 3rd-party structs, structs with constructors or RAII structs that manage memory, etc. you need to override the serialize and deserialize functions.
+For all standard layout, non-polymorphic aggregate types you do not have to write a custom function. However, when you have 3rd-party structs, structs with constructors or RAII structs that manage memory, etc. you need to either write a `cista_members` function or override the serialize and deserialize functions.
+
+## Tell cista about your member variables: `cista_members`
+
+If your type is not a standard layout, non-polymorphic aggregate (e.g. in cases of inheritance or custom constructors) it is sometimes sufficient to implement a `cista_members` member function:
+
+```cpp
+#include "cista.h"
+
+struct A { int _a, _b; };
+
+struct B : A {
+  // Option 1: reuse serialization from parent.
+  auto cista_members() { return std::tie(*static_cast<A*>(this), _c, _d); }
+
+  // Option 2: list all members from this and parents classes.
+  // auto cista_members() { return std::tie(_a, _b, _c, _d); }
+
+  int _c, _d;
+};
+
+int main() {
+  B b{1, 2, 3, 4};
+  auto const buf = cista::serialize(b);
+  auto const ptr = cista::deserialize<B>(buf);
+  printf("%d %d %d %d\n", ptr->_a, ptr->_b, ptr->_c, ptr->_d);
+}
+```
+
+`cista_members()` is required to return a tuple of references to all members that should be serialized/deserialized by cista. As shown in the example above, it is possible to repeat members from parent classes or reuse the parent's serialization/deserialization functions.
+
+Implementing `cista_members()` is sufficient if
+
+  - your custom `serialize` function would only call `serialize` for each member *and*
+  - your custom `deserialize` function would only call `deserialize` for each member
+
+These cases can be implemented more conveniently using `cista_members`.
+
+If you need more complex logic because your struct is contains pointers, makes allocations in the constructor and releases memory in the destructor, etc. you need to write custom serialization and deserialization logic as described in the next sections.
+
 
 ## Serialization
 
