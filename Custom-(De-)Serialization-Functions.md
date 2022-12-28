@@ -153,7 +153,7 @@ Not all three functions need to be implemented. There are generic default overlo
 
 Deserialization is split into three phases for every data structure. This is necessary because in the `cista::mode::DEEP_CHECK` mode (which is required when reading untrusted data), a two phase approach is used:
 
-  - The first phase goes decends recursivley through the (tree-like) *owning* memory hiearchy.
+  - The first phase decends recursively through the (tree-like) *owning* memory hiearchy.
   - The second phase skips the endian and pointer conversions but therefore goes through the (graph-like) data structure following owning *and non-owning* pointers. This resembels a breadth-first-search (BFS) on the stored data. In the second phase only the `recurse` and `check_state` functions are applied.
 
 ```cpp
