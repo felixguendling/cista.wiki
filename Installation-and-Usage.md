@@ -65,3 +65,17 @@ Cista++ supports two serialization formats:
 Note that using MODIFY mode on an mmap is a really bad idea if you want to read and modify serialized data. Using push_back in your example will allocate memory from the heap and replace the pointer in the pointer of the vector serialized in the memory mapped file with the heap pointer. However, the data the pointer points to (the contents of the vector) won't be written to the file. This way, you get a dangling pointer in your serialized data. This can't be fixed.
 
 The only modifications that are possible are changing scalar values in-place. Allocations will allocate from the heap and will lead to dangling pointers in the data serialized in the file.
+
+
+### Developer Setup
+
+If you want to compile the `cista-test` or other targets:
+
+```sh
+git clone https://github.com/felixguendling/cista.git
+cd cista
+mkdir build
+cd build
+cmake ..
+cmake --build . --target cista-test
+```
